@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-# expense-tracker-fullstack
+
 =======
 # Expense Tracker (Full-Stack)
 Java Spring Boot + React + MySQL
