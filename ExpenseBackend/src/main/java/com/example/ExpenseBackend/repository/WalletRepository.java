@@ -10,6 +10,6 @@ import com.example.ExpenseBackend.entity.PaymentMode;
 public interface WalletRepository extends JpaRepository<Wallet, Integer> {
     List<Wallet> findByUserId(Integer userId);
 
-    Optional<Wallet> findByIdAndUserId(Integer userId, PaymentMode paymentMode); 
+    Optional<Wallet> findByIdAndMode(Integer userId, PaymentMode paymentMode); 
     
 }
