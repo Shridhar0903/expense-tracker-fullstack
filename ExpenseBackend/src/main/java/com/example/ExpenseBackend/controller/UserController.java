@@ -27,7 +27,7 @@ public class UserController {
 
     // Create or fetch user + create default CASH and GPAY wallets
     @PostMapping
-    public ResponseEntity<User> registerOrGetUser(@RequestBody UserRegistrationRequest request) {
+    public ResponseEntity<User> registerOrGetUser(@RequestBody UserRequest request) {
         User user = userService.registerOrGetUser(request.name(), request.email());
         return ResponseEntity.ok(user);
     }
@@ -44,5 +44,5 @@ public class UserController {
     }
 
 // Simple request body for JSON input: { "name": "...", "email": "..." } 
-public record UserRequest(String name, String email) {}    
+public record UserRequest(String name, String email){}
 }
