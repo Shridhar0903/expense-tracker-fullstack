@@ -1,16 +1,32 @@
 import { useState } from "react";
+import {connectUserApi} from "../services/app";
 
 export default function UserConnect({ activeUser, onConnect }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
-  function handleSubmit(e) {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+
+  async function handleSubmit(e) {
     e.preventDefault();
+    console.log("submit fired",{ name, email });
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     if (!trimmedName || !trimmedEmail) return;
 
-    onConnect({ name: trimmedName, email: trimmedEmail });
+    setLoading(true);
+    setError("");
+
+    try {
+      const userData = await connectUserApi({ name: trimmedName, email: trimmedEmail });
+      onConnect(userData);
+    } catch (err) {
+      setError("Failed to connect user.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
